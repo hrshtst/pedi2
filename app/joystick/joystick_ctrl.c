@@ -238,7 +238,7 @@ void joystickCtrlInit(void)
   rkglSetDefaultCamera( &cam );
 
   glEnable( GL_LIGHTING );
-  rkglLightCreate( &light, 0.6, 0.6, 0.6, 0.8, 0.8, 0.8, 0, 0, 0 );
+  rkglLightCreate( &light, 0.6, 0.6, 0.6, 0.8, 0.8, 0.8, 0, 0, 0, NULL );
   rkglLightMove( &light, 10, 0, 4 );
 
   if( opt[OPT_ENVFILE].flag )
@@ -296,7 +296,7 @@ void joystickCtrlReshape(void)
   double wx, wy;
 
   zxGetGeometry( glwin, &reg );
-  rkglCameraSetViewport( &cam, 0, 0, reg.width, reg.height );
+  rkglCameraAdjustViewport( &cam, 0, 0, reg.width, reg.height );
   wx = 0.1;
   wy = wx / rkglCameraViewportAspectRatio( &cam );
   rkglCameraSetViewvolumeXY( &cam, -wx, wx, -wy, wy );

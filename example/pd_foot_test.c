@@ -1,5 +1,6 @@
 #include <pedi2/pd_cz.h>
 #include <pedi2/pd_foot.h>
+#include <zeo/zeo_ph3d.h>
 
 zVec3D lfvert[4];
 zVec3D rfvert[4];

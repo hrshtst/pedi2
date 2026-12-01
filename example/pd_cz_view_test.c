@@ -35,7 +35,7 @@ void initScene(Scene *scene, zxWindow *parent)
   rkglSetDefaultCamera( &scene->cam );
 
   glEnable( GL_LIGHTING );
-  rkglLightCreate( &scene->light, 0.6, 0.6, 0.6, 0.8, 0.8, 0.8, 0, 0, 0 );
+  rkglLightCreate( &scene->light, 0.6, 0.6, 0.6, 0.8, 0.8, 0.8, 0, 0, 0, NULL );
   rkglLightMove( &scene->light, 10, 0, 4 );
 
   scene->gauge = rkglBeginList();
@@ -65,7 +65,7 @@ void resizeScene(Scene *scene, int x, int y, int w, int h)
   wx = 0.1;
   XMoveWindow( zxdisplay, scene->canvas, scene->reg.x, scene->reg.y );
   XResizeWindow( zxdisplay, scene->canvas, scene->reg.width, scene->reg.height );
-  rkglCameraSetViewport( &scene->cam, 0, 0, scene->reg.width, scene->reg.height );
+  rkglCameraAdjustViewport( &scene->cam, 0, 0, scene->reg.width, scene->reg.height );
   wy = wx / rkglCameraViewportAspectRatio( &scene->cam );
   rkglCameraSetViewvolumeXY( &scene->cam, -wx, wx, -wy, wy );
   rkglCameraSetViewvolumeZ( &scene->cam, 1, 20 );
